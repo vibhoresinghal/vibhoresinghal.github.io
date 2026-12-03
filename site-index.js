@@ -1,7 +1,7 @@
 /* Everything on the site, in one list. Add a project by adding one line.
    group: made | life | elsewhere     href: a page or link     icon: an image, or 'clock' for the live day dial */
 const SITE_INDEX = [
-  { group: 'made', title: 'ReelsFolio', note: 'My portfolio. Films and product work, scrolled like a reel.', href: 'https://vibhoresinghal.com/reelsfolio/', icon: 'images/logos/reelsfolio.png', feature: 'images/index/reelsfolio.webp', find: 'portfolio films reels videos work' },
+  { group: 'made', title: 'ReelsFolio', note: 'My portfolio. Films and product work, scrolled like a reel.', href: 'https://vibhoresinghal.com/reelsfolio/', icon: 'images/logos/reelsfolio.png', find: 'portfolio films reels videos work' },
   { group: 'made', title: 'Flows', note: 'Interactive prototypes: PayZapp, and mocks for video.', href: '/flows/', icon: 'images/logos/flows.png', find: 'prototypes payzapp milestone recap valentine island ipl' },
   { group: 'made', title: 'HueRex', note: 'A Figma plugin to edit colour across a selection. Loved by 500+ people.', href: 'https://www.figma.com/community/plugin/1510039474871692985/huerex-bulk-edit-colors', icon: 'images/logos/huerex.png', find: 'figma plugin color hue' },
   { group: 'made', title: 'File Cleanup', note: 'A skill that turns busy Figma files into clear handovers.', href: '/filecleanup/', icon: '/filecleanup/favicon.svg', find: 'figma codex skill tidy' },
@@ -71,15 +71,7 @@ const SITE_INDEX = [
 
   document.querySelectorAll('[data-site-index]').forEach(mount => {
     SITE_INDEX.filter(item => item.group === mount.dataset.siteIndex).forEach(item => {
-      const anchor = link(item, item.feature ? 'index-row is-feature' : 'index-row');
-      if (item.feature) {
-        const picture = make('img', 'index-feature');
-        picture.src = item.feature;
-        picture.alt = '';
-        picture.width = 1172;
-        picture.height = 620;
-        anchor.append(picture);
-      }
+      const anchor = link(item, 'index-row');
       const copy = make('span', 'index-copy');
       copy.append(make('span', 'index-title', item.title), make('span', 'index-note', item.note));
       anchor.append(tile(item), copy, svg(ARROW, 'index-arrow'));
