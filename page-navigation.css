@@ -23,7 +23,6 @@
 .page-entry-points a:focus-visible { outline:2px solid var(--muted); outline-offset:1px; }
 html.is-viewing .page-entry-points { visibility:hidden; }
 body:has(.page-entry-points) > .theme-toggle { position:fixed; top:28px; right:var(--page-padding); z-index:41; }
-body:has(.page-entry-points) .index-rail { padding-bottom:130px; overflow-y:auto; scrollbar-width:none; }
 body:has(.page-entry-points) .creation-help { bottom:125px; }
 body:has(.page-entry-points) main.notebook-shell { padding-top:12px; }
 @media(max-width:1100px) {
@@ -40,39 +39,13 @@ body:has(.page-entry-points) main.notebook-shell { padding-top:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .page-entry-points a { transition:none; } }
 
-/* Let the index labels, numbers, and icons settle together. */
-.index-rail a,
-.index-rail a span,
-.index-rail a .index-icon {
-  transition:color 240ms ease,opacity 240ms ease;
-}
-@media(prefers-reduced-motion:reduce) {
-  .index-rail a,.index-rail a span,.index-rail a .index-icon { transition:none; }
-}
 
-/* Generous hit areas without changing the index's text alignment. */
-.index-rail ol a {
-  width:calc(100% + 16px);
-  min-height:34px;
-  margin-inline:-8px;
-  padding:6px 8px;
-  border-radius:5px;
-  box-sizing:border-box;
-}
-.index-rail ol a:focus-visible {
-  outline:2px solid var(--muted);
-  outline-offset:2px;
-}
 /* Adds to the page's existing 24px scroll padding. */
 #experience,#learning,#tools,#side-projects,#hobbies,#workspaces,#bts,#contact {
   scroll-margin-top:clamp(32px,6vh,64px);
 }
-@media(pointer:coarse) {
-  .index-rail ol a { min-height:44px; }
-}
 
 /* Leave room for the day-clock destination without crowding small screens. */
-body:has(.page-entry-points) .index-rail { padding-bottom:180px; }
 body:has(.page-entry-points) .creation-help { bottom:170px; }
 @media(max-width:1100px) {
   .page-entry-points { flex-wrap:wrap; max-width:calc(100vw - var(--page-padding) * 2); }
@@ -85,6 +58,5 @@ body:has(.page-entry-points) .creation-help { bottom:170px; }
 
 /* Four destinations stack on desktop. */
 @media(min-width:1101px) {
-  body:has(.page-entry-points) .index-rail { padding-bottom:218px; }
   body:has(.page-entry-points) .creation-help { bottom:208px; }
 }
