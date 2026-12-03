@@ -82,3 +82,9 @@ body:has(.page-entry-points) .creation-help { bottom:170px; }
   body:has(.page-entry-points) .creation-help { bottom:140px; }
 }
 @media(max-width:600px) { body:has(.page-entry-points) .creation-controls { bottom:130px; } }
+
+/* Four destinations stack on desktop. */
+@media(min-width:1101px) {
+  body:has(.page-entry-points) .index-rail { padding-bottom:218px; }
+  body:has(.page-entry-points) .creation-help { bottom:208px; }
+}

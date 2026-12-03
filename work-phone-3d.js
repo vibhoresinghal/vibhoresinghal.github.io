@@ -1,6 +1,9 @@
 import * as THREE from './vendor/three-0.180.0/three.module.min.js';
 import { loadIPhonePro } from './work-iphone-model.js';
 
+const SCREEN_WIDTH = 585;
+const SCREEN_HEIGHT = 1266;
+
 // Progressive enhancement: the existing DOM phone remains the accessible fallback.
 export async function createPhone3D({ element, layers, angles, getSelected, reduced, onError }) {
   const canvas = document.createElement('canvas');
@@ -99,8 +102,8 @@ export async function createPhone3D({ element, layers, angles, getSelected, redu
 
     // Composite the existing videos/posters onto one screen texture. No extra decoders.
     const screenCanvas = document.createElement('canvas');
-    screenCanvas.width = 390;
-    screenCanvas.height = 844;
+    screenCanvas.width = SCREEN_WIDTH;
+    screenCanvas.height = SCREEN_HEIGHT;
     const context = screenCanvas.getContext('2d', { alpha: false });
     if (!context) throw new Error('Screen compositor unavailable');
     texture = new THREE.CanvasTexture(screenCanvas);
@@ -131,7 +134,7 @@ export async function createPhone3D({ element, layers, angles, getSelected, redu
     floor.rotation.x = -Math.PI / 2;
 
     let selected = getSelected();
-    function pose(key) { return (angles[key] || angles.payments).map(THREE.MathUtils.degToRad); }
+    function pose(key) { return (angles[key] || Object.values(angles)[0]).map(THREE.MathUtils.degToRad); }
     let target = pose(selected);
     const rotation = [...target];
     const velocity = [0, 0, 0];
@@ -145,7 +148,7 @@ export async function createPhone3D({ element, layers, angles, getSelected, redu
       context.globalCompositeOperation = 'source-over';
       context.globalAlpha = 1;
       context.fillStyle = '#000';
-      context.fillRect(0, 0, 390, 844);
+      context.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
       context.globalCompositeOperation = 'lighter';
       layers.forEach((layer, index) => {
         previousTimes[index] = layer.video.currentTime;
@@ -156,12 +159,12 @@ export async function createPhone3D({ element, layers, angles, getSelected, redu
         const height = source.videoHeight || source.naturalHeight;
         if (!width || !height) {
           context.fillStyle = '#f5f4ef';
-          context.fillRect(0, 0, 390, 844);
+          context.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
           return;
         }
-        const scale = Math.max(390 / width, 844 / height);
-        const cropWidth = 390 / scale, cropHeight = 844 / scale;
-        context.drawImage(source, (width - cropWidth) / 2, (height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, 390, 844);
+        const scale = Math.max(SCREEN_WIDTH / width, SCREEN_HEIGHT / height);
+        const cropWidth = SCREEN_WIDTH / scale, cropHeight = SCREEN_HEIGHT / scale;
+        context.drawImage(source, (width - cropWidth) / 2, (height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
       });
       context.globalAlpha = 1;
       context.globalCompositeOperation = 'source-over';

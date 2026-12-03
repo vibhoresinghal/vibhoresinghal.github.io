@@ -1,23 +1,22 @@
 (() => {
   const section = document.querySelector('.selected-work');
   if (!section) return;
-  // Replace these original demo recordings with real project assets when ready.
   const projects = {
-    // Temporary demo clips for these additional project placeholders.
-    'card-controls': { title: 'Card controls', video: 'media/work/payments.webm', poster: 'media/work/payments.png', alt: 'Placeholder payment demo for the card controls project' },
-    'transaction-details': { title: 'Transaction details', video: 'media/work/spending.webm', poster: 'media/work/spending.png', alt: 'Placeholder spending demo for the transaction details project' },
+    // PayZapp recordings come from the prototypes in /flows/.
+    'milestone-offers': { title: 'Milestone offers', video: 'media/work/milestone-offers.webm', poster: 'media/work/milestone-offers.webp', alt: 'PayZapp milestone offers: a reward map with 15 of 60 Cashpoints earned' },
+    'payzapp-recap': { title: 'PayZapp Recap 2026', video: 'media/work/payzapp-recap.webm', poster: 'media/work/payzapp-recap.webp', alt: 'PayZapp Recap 2026: a pixel-art calendar cover that starts a quiz about the year' },
+    'valentine': { title: 'A Valentine for you', video: 'media/work/valentine.webm', poster: 'media/work/valentine.webp', alt: 'PayZapp Valentine letter addressed to Vibhore, introducing SmartBuy' },
+    'setup-cards': { title: 'Setup cards', video: 'media/work/setup-cards.webm', poster: 'media/work/setup-cards.webp', alt: 'PayZapp setup card introducing UPI, the first of three cards' },
+    'payzapp-home': { title: 'PayZapp home', video: 'media/work/payzapp-home.webm', poster: 'media/work/payzapp-home.webp', alt: 'PayZapp home screen with a strip of reminders that need attention above payment shortcuts' },
     workspace: { title: 'A calmer place to work', video: 'media/work/workspace.webm', poster: 'media/work/workspace.png', alt: 'Illustrative web workspace with projects and a contextual assistant' },
-    workflows: { title: 'From a thought to a next step', video: 'media/work/workflows.webm', poster: 'media/work/workflows.png', alt: 'Illustrative assisted workflow progressing from a brief to a review-ready draft' },
-    payments: { title: 'A simpler way to pay', video: 'media/work/payments.webm', poster: 'media/work/payments.png', alt: 'Illustrative payment app showing a transfer to Nora' },
-    spending: { title: 'The bigger picture', video: 'media/work/spending.webm', poster: 'media/work/spending.png', alt: 'Illustrative spending dashboard with a weekly chart and expense categories' },
-    savings: { title: 'Small steps, real progress', video: 'media/work/savings.webm', poster: 'media/work/savings.png', alt: 'Illustrative savings goal for a mountain trip with a progress bar' }
+    workflows: { title: 'From a thought to a next step', video: 'media/work/workflows.webm', poster: 'media/work/workflows.png', alt: 'Illustrative assisted workflow progressing from a brief to a review-ready draft' }
   };
   const phoneAngles = {
-    payments: [-3, -14, 2],
-    'card-controls': [2, 13, -1.2],
-    'transaction-details': [-2, -8, -1.5],
-    spending: [1.5, 16, 1.2],
-    savings: [-3, -12, -2]
+    'milestone-offers': [-3, -14, 2],
+    'payzapp-recap': [2, 13, -1.2],
+    valentine: [-2, -8, -1.5],
+    'setup-cards': [1.5, 16, 1.2],
+    'payzapp-home': [-3, -12, -2]
   };
   section.querySelectorAll('.work-employer').forEach(employer => {
   const preview = employer.querySelector('.work-preview');
@@ -30,10 +29,12 @@
   const meta = preview.querySelector('.work-preview-meta');
   const toggle = preview.querySelector('.work-play');
   const cues = [...employer.querySelectorAll('[data-work-preview]')];
+  // Neo's previews are concepts; PayZapp's are recordings of real flows.
+  const label = preview.dataset.previewLabel || 'Illustrative concept';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const desktopDock = matchMedia(isLaptop ? '(min-width: 1260px) and (min-height: 600px)' : '(min-width: 1181px) and (min-height: 600px)');
-  let selected = preview.dataset.initialPreview || 'payments';
+  let selected = preview.dataset.initialPreview || cues[0].dataset.workPreview;
   let active = 0;
   let visible = false;
   let intent = false;
@@ -59,7 +60,7 @@
     phone3dRequested = true;
     if (navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
     try {
-      const { createPhone3D } = await import('./work-phone-3d.js');
+      const { createPhone3D } = await import('./work-phone-3d.js?v=2');
       phone3d = await createPhone3D({
         element: phone, layers, angles: phoneAngles, getSelected: () => selected,
         reduced: () => reduced.matches, onError: () => { phone3d = null; }
@@ -208,7 +209,7 @@
     video.playsInline = true;
     video.preload = 'none';
     video.poster = projects[key].poster;
-    video.setAttribute('aria-label', projects[key].title + ': illustrative product interaction recording');
+    video.setAttribute('aria-label', projects[key].title + (preview.dataset.previewLabel ? ': prototype recording' : ': illustrative product interaction recording'));
     element.append(poster, video);
     screen.prepend(element);
     return { element, poster, video, key, loaded: false, motion: null };
@@ -226,7 +227,8 @@
     phone3dLoading ||= ensurePhone3D();
     layers.forEach(layer => {
       layer.poster.loading = 'eager';
-      if (!navigator.connection?.saveData || layer === layers[active]) loadLayer(layer);
+      // On touch devices the other clips load when their pill is tapped.
+      if ((fine.matches && !navigator.connection?.saveData) || layer === layers[active]) loadLayer(layer);
     });
   }
 
@@ -266,7 +268,7 @@
     outgoing.element.style.zIndex = '1';
     outgoing.element.setAttribute('aria-hidden', 'true');
     title.textContent = project.title;
-    meta.textContent = 'Illustrative concept / looping demo';
+    meta.textContent = label + ' / looping demo';
     phoneMotion?.cancel();
     phone3d?.select(key, reduced.matches);
     captionMotion?.cancel();
@@ -328,11 +330,11 @@
       preview.classList.add('is-playing');
       toggle.textContent = 'Pause preview';
       toggle.setAttribute('aria-label', 'Pause ' + projects[selected].title + ' preview');
-      meta.textContent = 'Illustrative concept / looping demo';
+      meta.textContent = label + ' / looping demo';
     } catch {
       if (id !== request) return;
       pause();
-      meta.textContent = 'Illustrative concept / tap play to preview';
+      meta.textContent = label + ' / tap play to preview';
     }
   }
 
@@ -398,7 +400,7 @@
     if (layer !== layers[active] || !layer.loaded) return;
     pause();
     layer.element.classList.remove('is-ready');
-    meta.textContent = 'Illustrative concept / preview unavailable';
+    meta.textContent = label + ' / preview unavailable';
   }));
   new IntersectionObserver(entries => {
     visible = employerOpen && introduced && entries[0].isIntersecting;
