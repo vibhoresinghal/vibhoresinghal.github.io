@@ -4,6 +4,7 @@
   --muted: #686863;
   --link-ink: #292927;
   --link-line: #c4c4be;
+  --lava: #1f4f7f;
   --line: rgba(22, 22, 22, 0.12);
   --wash: rgba(244, 241, 234, 0.62);
   --soft: rgba(22, 22, 22, 0.06);
@@ -37,6 +38,7 @@ html.is-dark {
   --muted: #9a968c;
   --link-ink: #e6e2d8;
   --link-line: #5a574e;
+  --lava: #86b6e2;
   --line: rgba(236, 233, 225, 0.12);
   --wash: rgba(20, 19, 17, 0.58);
   --soft: rgba(236, 233, 225, 0.08);
