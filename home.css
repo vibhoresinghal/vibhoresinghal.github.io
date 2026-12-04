@@ -1,7 +1,7 @@
 /* The homepage: an index of a life. */
 .home { --section-gap:72px; }
 .home .hero-sticker-wrap { margin-bottom:12px; }
-.home .signature { font-size:36px; margin-bottom:8px; }
+.home .signature { font-size:36px; margin-bottom:0; color:var(--ink); font-weight:400; }
 .home .hero h1 { margin-bottom:0; }
 .home .hero-copy { margin-top:20px; }
 .home .hero-copy p { max-width:54ch; text-wrap:pretty; }
@@ -33,24 +33,26 @@ html.is-dark .find-bar { background:var(--soft); }
 .home .making .contribution-card { margin-top:12px; }
 .home .contribution-legend { font-size:12px; }
 
-/* Photo prints: the one loud thing on the page. */
-.prints { display:grid; grid-template-columns:repeat(6,1fr); margin:28px -14px 12px; padding:14px 0 26px; list-style:none; }
-.prints li { --turn:0deg; --drop:0px; position:relative; min-width:0; margin:0 -5px; transform:translateY(var(--drop)) rotate(var(--turn)); transition:transform 420ms var(--ease-out); }
-.prints li:nth-child(1) { --turn:-4deg; }
-.prints li:nth-child(2) { --turn:2.5deg; --drop:12px; }
-.prints li:nth-child(3) { --turn:-1.5deg; --drop:-2px; }
-.prints li:nth-child(4) { --turn:4deg; --drop:9px; }
-.prints li:nth-child(5) { --turn:-3deg; --drop:1px; }
-.prints li:nth-child(6) { --turn:2deg; --drop:13px; }
-.prints li:hover,.prints li:focus-within { z-index:2; transform:translateY(calc(var(--drop) - 10px)) rotate(0) scale(1.07); }
-.print { display:block; width:100%; padding:5px 5px 0; border:0; border-radius:3px; color:#3a3a36; background:#fffdf8; box-shadow:0 0 0 1px #1616160a,0 1px 2px #16161614,0 10px 20px -10px #16161647; font:inherit; font-size:12px; text-align:left; cursor:zoom-in; }
-.print img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:1px; }
-.print span { display:block; padding:6px 2px 8px; line-height:1.3; white-space:nowrap; }
-html.is-dark .print { background:#e9e5db; }
-@media(max-width:600px) {
-  .prints { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:132px; margin:20px calc(var(--page-padding) * -1) 4px; padding:16px calc(var(--page-padding) + 6px) 30px; overflow-x:auto; scrollbar-width:none; }
-  .prints::-webkit-scrollbar { display:none; }
-  .prints li { margin:0 -2px; }
+/* Photos drift past slowly; pointing at one stops the strip. */
+.prints { position:relative; left:50%; width:min(100vw,calc(100% + 120px)); margin:-12px 0 -20px; padding-block:24px; transform:translateX(-50%); overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 88px,#000 calc(100% - 88px),transparent); mask-image:linear-gradient(90deg,transparent,#000 88px,#000 calc(100% - 88px),transparent); }
+.prints-track { display:flex; width:max-content; animation:prints-drift 110s linear infinite; }
+.prints:hover .prints-track,.prints:focus-within .prints-track,.prints.is-held .prints-track { animation-play-state:paused; }
+.prints-row { display:flex; gap:6px; margin:0; padding:0 6px 0 0; list-style:none; }
+.print { position:relative; display:block; width:96px; aspect-ratio:1; padding:0; overflow:hidden; border:0; border-radius:8px; color:#fff; background:var(--soft); font:inherit; cursor:zoom-in; }
+.print img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 700ms var(--ease-out); }
+.print::after { content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,#00000057); opacity:0; transition:opacity 260ms ease; pointer-events:none; }
+.print span { position:absolute; left:8px; right:8px; bottom:6px; z-index:1; overflow:hidden; font-size:11px; font-weight:500; text-align:left; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 8px #00000052; opacity:0; transform:translateY(4px); transition:opacity 260ms ease,transform 360ms var(--ease-out); }
+.print:hover img,.print:focus-visible img { transform:scale(1.04); }
+.print:hover::after,.print:focus-visible::after,.print:hover span,.print:focus-visible span { opacity:1; transform:none; }
+@media(hover:none) { .print::after,.print span { opacity:1; transform:none; } }
+.print:focus-visible { outline:2px solid var(--lava); outline-offset:-2px; }
+@keyframes prints-drift { to { transform:translateX(-50%); } }
+@media(max-width:600px) { .prints { width:100vw; } .print { width:84px; border-radius:7px; } }
+@media(prefers-reduced-motion:reduce) {
+  .prints { overflow-x:auto; scrollbar-width:none; }
+  .prints-track { animation:none; padding-inline:12%; }
+  .prints-row[aria-hidden="true"] { display:none; }
 }
 
 .life-group { padding-top:30px; }
@@ -58,16 +60,19 @@ html.is-dark .print { background:#e9e5db; }
 .home .entry-head { min-height:38px; }
 .home .entry-head,.home .job-row { margin:0 -12px; padding-inline:12px; border-radius:12px; transition:background 180ms ease; }
 @media(hover:hover) { .home .entry-head:hover,.home .job-row:hover { background:var(--soft); } }
-.home .job-detail { padding-top:8px; }
+.home .job.is-hot .job-detail { padding-top:8px; }
 .home .job-list { gap:0; }
-.home .job-row { padding-block:9px; align-items:center; }
+.home .job-row { padding-block:8px; align-items:center; }
 .home .job-dates { top:0; }
 .home .entry-toggle { pointer-events:auto; }
 .home .entry-panel,.home .entry-body { max-width:none; }
 .home .gallery-shot { width:96px; height:112px; border-radius:8px; }
 .home .work-history.selected-work { margin-top:0; padding-top:var(--section-gap); border-top:0; }
-.home .work-heading { margin:0; }
-.home .work-introduction { margin:-8px 0 16px; }
+.home .now.selected-work { padding-top:56px; }
+.home .now .now-head { margin-bottom:14px; }
+.home .now .now-head h2 { margin:0; }
+.home .now .job-row,.home .education .job-row { padding-block:8px; }
+.home .now .now-note { margin:20px 0 0; padding-top:20px; border-top:1px solid var(--line); text-wrap:pretty; }
 .home .work-preview-meta,.home .work-play { font-size:12px; }
 
 .home .contact-actions { margin-bottom:28px; }
@@ -85,5 +90,34 @@ html.is-dark .home ::selection { color:#141311; }
   .home .contact-actions > * { padding-block:8px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .prints li,.index-arrow { transition:none; }
+  .print img,.index-arrow { transition:none; }
 }
+
+/* Previously: expanded details line up with the name, not the old label column. */
+.home .job-detail { padding-left:36px; }
+
+/* Elsewhere: quiet chips with logos. */
+.elsewhere-lede { margin:0 0 14px; color:var(--muted); }
+.elsewhere-chips { display:flex; flex-wrap:wrap; gap:8px; }
+/* Email and copy share one softly squared pill, so it reads apart from the round links below. */
+.mail-pill { display:inline-flex; align-items:stretch; max-width:100%; height:42px; margin-bottom:10px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb,var(--paper) 60%,#fff); overflow:hidden; }
+html.is-dark .mail-pill { background:var(--soft); }
+.mail-pill-address,.mail-pill-copy { display:inline-flex; align-items:center; gap:9px; min-width:0; padding:0 14px; color:var(--ink); background:none; border:0; font:inherit; font-size:14px; cursor:pointer; transition:background 180ms ease,color 180ms ease; }
+.mail-pill-address span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mail-pill-copy { gap:7px; padding:0 14px 0 13px; color:var(--muted); border-left:1px solid var(--line); }
+.mail-pill-address:hover,.mail-pill-copy:hover { color:var(--ink); background:color-mix(in srgb,var(--ink) 4%,transparent); }
+.mail-pill-address:hover .chip-icon,.mail-pill-copy:hover .chip-icon { color:var(--ink); }
+.mail-pill .chip-icon { flex:none; }
+.mail-pill a:focus-visible,.mail-pill button:focus-visible { outline-offset:-3px; }
+.chip { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px 0 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:color-mix(in srgb,var(--paper) 60%,#fff); font:inherit; font-size:14px; cursor:pointer; transition:border-color 180ms ease,background 180ms ease; }
+html.is-dark .chip { background:var(--soft); }
+.chip:hover { border-color:color-mix(in srgb,var(--ink) 28%,transparent); }
+.chip-icon,.chip-logo { width:15px; height:15px; flex:none; color:var(--muted); transition:color 180ms ease; }
+.chip-icon { fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+.chip-logo { width:14px; height:14px; fill:currentColor; }
+.chip:hover .chip-icon,.chip:hover .chip-logo { color:var(--ink); }
+.home .elsewhere .site-footer { margin-top:40px; }
+.to-top { color:var(--muted); }
+.nowrap { white-space:nowrap; }
+.inline-logo { display:inline-block; width:1.15em; height:1.15em; margin-right:1px; vertical-align:-.22em; }
+.inline-emoji { font-size:.95em; }
