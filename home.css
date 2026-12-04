@@ -121,3 +121,5 @@ html.is-dark .chip { background:var(--soft); }
 .nowrap { white-space:nowrap; }
 .inline-logo { display:inline-block; width:1.15em; height:1.15em; margin-right:1px; vertical-align:-.22em; }
 .inline-emoji { font-size:.95em; }
+/* My toolkit sits between Previously and Elsewhere, styled like the other section headings. */
+.home .section#tools h2 { margin:0 0 16px; color:var(--ink); font-family:var(--display); font-size:21px; font-weight:400; letter-spacing:-.02em; line-height:1.25; }

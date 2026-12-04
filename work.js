@@ -201,14 +201,14 @@
     element.style.opacity = index === 0 ? '1' : '0';
     element.setAttribute('aria-hidden', String(index !== 0));
     const poster = index === 0 ? initialPoster : initialPoster.cloneNode();
-    poster.src = projects[key].poster;
+    poster.removeAttribute('src');
+    poster.dataset.src = projects[key].poster;
     poster.alt = projects[key].alt;
     const video = index === 0 ? initialVideo : document.createElement('video');
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
     video.preload = 'none';
-    video.poster = projects[key].poster;
     video.setAttribute('aria-label', projects[key].title + (preview.dataset.previewLabel ? ': prototype recording' : ': illustrative product interaction recording'));
     element.append(poster, video);
     screen.prepend(element);
@@ -227,6 +227,12 @@
     phone3dLoading ||= ensurePhone3D();
     layers.forEach(layer => {
       layer.poster.loading = 'eager';
+      // Posters wait until the employer opens, so the closed page stays light.
+      if (layer.poster.dataset.src) {
+        layer.poster.src = layer.poster.dataset.src;
+        layer.video.poster = layer.poster.dataset.src;
+        delete layer.poster.dataset.src;
+      }
       // On touch devices the other clips load when their pill is tapped.
       if ((fine.matches && !navigator.connection?.saveData) || layer === layers[active]) loadLayer(layer);
     });
