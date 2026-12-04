@@ -222,6 +222,6 @@ const SITE_INDEX = [
   const bar = document.querySelector('.find-bar');
   if (bar && 'IntersectionObserver' in window) {
     button.classList.add('is-waiting');
-    new IntersectionObserver(([entry]) => button.classList.toggle('is-waiting', entry.isIntersecting)).observe(bar);
+    new IntersectionObserver((entries) => button.classList.toggle('is-waiting', entries[entries.length - 1].isIntersecting)).observe(bar);
   }
 })();

@@ -40,7 +40,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23151916'/%3E%3Cpath d='M23 27h16l11 30 11-30h16L57 76H43L23 27Z' fill='%23ece9e1'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="page-navigation.css?v=8">
-  <link rel="stylesheet" href="home.css?v=24">
+  <link rel="stylesheet" href="home.css?v=30">
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,14 +63,10 @@
   <div class="page-shell">
     <main id="main">
       <section class="hero" id="intro">
-        <div class="hero-sticker-wrap">
-          <img class="hero-sticker-shadow" src="images/sticker.png" alt="" width="86" height="115">
-          <img class="hero-sticker" src="images/sticker.png" alt="" width="86" height="115">
-        </div>
+        <img class="hero-avatar" src="images/avatar.jpg?v=6" alt="" width="64" height="64">
         <h1 class="signature">Vibhore Singhal</h1>
         <div class="hero-copy">
-          <p>Hi, I’m Vibhore. I design products and make films.</p>
-          <p>This page is my index: the things I’ve made, the places I spend my days, and the photos in between.</p>
+          <p>Hi, I’m Vibhore. I design products and make films. This page is my index: the things I’ve made, the places I spend my days, and the photos in between.</p>
         </div>
         <button type="button" class="find-bar" data-find aria-keyshortcuts="/ Meta+K Control+K"><svg class="index-symbol" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg><span>Find anything</span><kbd aria-hidden="true">/</kbd></button>
       </section>
@@ -674,8 +670,9 @@
     });
     const stripLoader = document.querySelector(".prints");
     if (stripLoader) {
-      const nearStrip = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
+      const nearStrip = new IntersectionObserver((entries) => {
+        // A fast scroll can report "out" and "in" in one batch, so check every entry.
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         hydrate(stripLoader);
         nearStrip.disconnect();
       }, { rootMargin: "400px 0px" });
@@ -707,9 +704,9 @@
         }
         frame = requestAnimationFrame(soften);
       };
-      new IntersectionObserver(([entry]) => {
+      new IntersectionObserver((entries) => {
         cancelAnimationFrame(frame);
-        if (entry.isIntersecting) frame = requestAnimationFrame(soften);
+        if (entries[entries.length - 1].isIntersecting) frame = requestAnimationFrame(soften);
       }).observe(strip);
     }
     document.querySelectorAll(".print").forEach((print) => {
@@ -982,26 +979,6 @@
       });
     }
 
-    const stickerWrap = document.querySelector(".hero-sticker-wrap");
-    const sticker = stickerWrap?.querySelector(".hero-sticker");
-    if (stickerWrap && sticker && !reduceMotion) {
-      const tilt = (event) => {
-        const box = stickerWrap.getBoundingClientRect();
-        const x = ((event.clientX - box.left) / box.width - 0.5) * 2;
-        const y = ((event.clientY - box.top) / box.height - 0.5) * 2;
-        const rx = Math.max(-1, Math.min(1, -y)) * 14;
-        const ry = Math.max(-1, Math.min(1, x)) * 18;
-        sticker.style.transition = "transform 80ms linear";
-        sticker.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(12px)`;
-      };
-
-      stickerWrap.addEventListener("pointerenter", tilt);
-      stickerWrap.addEventListener("pointermove", tilt);
-      stickerWrap.addEventListener("pointerleave", () => {
-        sticker.style.transition = "transform 600ms cubic-bezier(0.16, 1, 0.3, 1)";
-        sticker.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0)";
-      });
-    }
 
     const copyButton = document.querySelector("[data-copy-email]");
     const copyLabel = copyButton?.querySelector("span") || copyButton;
@@ -1022,6 +999,6 @@
   <script src="gate.js"></script>
   <script src="dot-grid.js"></script>
   <script src="work.js?v=8"></script>
-  <script src="site-index.js?v=2"></script>
+  <script src="site-index.js?v=3"></script>
 </body>
 </html>
