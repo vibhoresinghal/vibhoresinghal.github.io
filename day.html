@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://vibhoresinghal.com/images/share/day.jpg">
   <title>My day | Vibhore Singhal</title>
   <script>
-    try { if (sessionStorage.getItem('vs-gate') !== 'ok') document.documentElement.classList.add('is-gated'); } catch { document.documentElement.classList.add('is-gated'); }
+    try { if (!(sessionStorage.getItem("vs-gate") === "ok" || ((matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) && Date.now() - Number(localStorage.getItem("vs-gate-app")) < 2592e6))) document.documentElement.classList.add('is-gated'); } catch { document.documentElement.classList.add('is-gated'); }
     try { if (localStorage.getItem('vs-theme') === 'dark') document.documentElement.classList.add('is-dark'); } catch {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="page-navigation.css?v=8">
   <link rel="stylesheet" href="day.css?v=4">
-  <script src="gate.js" defer></script>
+  <script src="gate.js?v=2" defer></script>
   <script src="theme.js" defer></script>
   <script src="day.js?v=5" defer></script>
 </head>

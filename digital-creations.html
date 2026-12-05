@@ -9,7 +9,7 @@
   <meta name="description" content="36 Days of Type and other digital creations by Vibhore Singhal.">
   <script>
     try {
-      if (sessionStorage.getItem("vs-gate") !== "ok") document.documentElement.classList.add("is-gated");
+      if (!(sessionStorage.getItem("vs-gate") === "ok" || ((matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) && Date.now() - Number(localStorage.getItem("vs-gate-app")) < 2592e6))) document.documentElement.classList.add("is-gated");
     } catch {
       document.documentElement.classList.add("is-gated");
     }
@@ -94,7 +94,7 @@
     <p class="creation-noscript">This canvas needs JavaScript to move.</p>
   </noscript>
 
-  <script src="gate.js"></script>
+  <script src="gate.js?v=2"></script>
   <script src="theme.js"></script>
   <script src="digital-creations.js"></script>
   <script src="site-index.js?v=5"></script>

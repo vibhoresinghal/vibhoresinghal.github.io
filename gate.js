@@ -2,9 +2,16 @@
   const HASH = "e46a22f8d4c8855603b27e0cdb22ae4118d96ad5c934503188cbdfc854d66f95";
   const KEY = "vs-gate";
 
+  // The installed app remembers the unlock for 30 days on that device;
+  // browser tabs still ask once per session.
+  const APP_KEY = "vs-gate-app";
+  const APP_DAYS = 30;
+  const isApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
   const isOpen = () => {
     try {
-      return sessionStorage.getItem(KEY) === "ok";
+      if (sessionStorage.getItem(KEY) === "ok") return true;
+      return isApp() && Date.now() - Number(localStorage.getItem(APP_KEY)) < APP_DAYS * 864e5;
     } catch {
       return false;
     }
@@ -13,6 +20,7 @@
   const unlock = () => {
     try {
       sessionStorage.setItem(KEY, "ok");
+      if (isApp()) localStorage.setItem(APP_KEY, String(Date.now()));
     } catch {}
     document.documentElement.classList.remove("is-gated");
     document.querySelector(".site-gate")?.remove();
