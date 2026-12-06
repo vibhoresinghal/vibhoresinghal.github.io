@@ -3,6 +3,7 @@
 const SITE_INDEX = [
   { group: 'made', title: 'ReelsFolio', note: 'My portfolio. Films and product work, scrolled like a reel.', href: 'https://vibhoresinghal.com/reelsfolio/', icon: 'images/logos/reelsfolio.png?v=11', find: 'portfolio films reels videos work' },
   { group: 'made', title: 'ReelsFolio Analytics', note: 'Who watched what on my portfolio, and for how long.', href: 'https://vibhoresinghal.com/reelsfolio/analytics.html', icon: 'images/logos/reelsfolio-analytics.png?v=3', find: 'analytics dashboard stats views likes visitors watch time' },
+  { group: 'made', title: 'Work', note: 'My PayZapp projects, each a story you scroll through.', href: '/work/', icon: 'images/logos/work.svg', find: 'portfolio case studies payzapp projects recruiters milestone recap valentine' },
   { group: 'made', title: 'Flows', note: 'Interactive prototypes: PayZapp, and mocks for video.', href: '/flows/', icon: 'images/logos/flows.png', find: 'prototypes payzapp milestone recap valentine island ipl' },
   { group: 'made', title: 'HueRex', note: 'A Figma plugin to edit colour across a selection. Loved by 500+ people.', href: 'https://www.figma.com/community/plugin/1510039474871692985/huerex-bulk-edit-colors', icon: 'images/logos/huerex.png', find: 'figma plugin color hue' },
   { group: 'made', title: 'File Cleanup', note: 'A skill that turns busy Figma files into clear handovers.', href: '/filecleanup/', icon: '/filecleanup/favicon.svg', find: 'figma codex skill tidy' },
